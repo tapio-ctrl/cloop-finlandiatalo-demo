@@ -22,6 +22,11 @@ const STR = {
     ready: "Valmis",
     autostart: "Demo käynnistyy hetken kuluttua…",
     scoreHint: "Lead score -pistemäärä ilmestyy tähän, kun keskustelu etenee myyntivaiheeseen.",
+    formTitle: "Vastaanota interaktiivinen kohde-esite",
+    formEmail: "Sähköposti",
+    formPhone: "Puhelinnumero",
+    formSend: "Lähetä esite minulle",
+    formSent: "Esite lähetetty",
     placeholder: "Kokeile kirjoittaa viesti…",
     canned: "Kiitos viestistä! Tämä sivu on <b>käsikirjoitettu demo</b>. Paina <b>▶ Toista demo</b> nähdäksesi valmiin asiakaspolun valitsemallasi profiililla.",
     belowH2: "Miten Cloop erottuu asiakaspalveluun tarkoitetuista chateista",
@@ -29,13 +34,14 @@ const STR = {
       ["Opetettu tyyli, rajattu sisältö", "Cloopin keskustelutyyli opetetaan asiakkaan brändille, ja se säilyy kaikissa tilanteissa. Agentti vastaa vain ja aina opetetulla tavalla, sivuston omasta tietopohjasta. Ei keksittyjä vastauksia eikä puhetta aiheen vierestä."],
       ["Rehellisyys on maineenhallintaa", "Jos vastausta ei löydy, agentti sanoo sen suoraan eikä keksi vastausta. Se ei milloinkaan hae tietoa rajatun sisällön ulkopuolelta, ja ihminen ottaa kopin aina tarvittaessa. Arvokas brändi pysyy turvassa."],
       ["Aikomuksen tunnistus", "Ensimmäisestä viestistä agentti tunnistaa, onko kyseessä tapahtumajärjestäjä, kokousasiakas vai yleisö, ja valitsee vastaustyylin ja polun sen mukaan."],
-      ["Profiilikohtainen konversio", "Järjestäjä ohjataan tarjouspyyntöön korkealla lead score -arvolla, kokousasiakas suoravaraukseen tai tarjouspyyntöön koon mukaan, ja yleisö ulkoisiin palveluihin kuormittamatta myyntiä turhilla yhteydenotoilla."],
+      ["Profiilikohtainen konversio", "Järjestäjä ohjataan tarjouspyyntöön korkealla lead score -arvolla, konferenssin järjestäjä saa virtuaalikierroksen ja interaktiivisen kohde-esitteen sekä myyntiedustajan yhteydenoton, ja yksityisasiakas ohjataan ulkoisiin palveluihin kuormittamatta myyntiä."],
     ],
     srcs: `Demon sisältö perustuu sivuston julkiseen materiaaliin:
       <a href="https://www.finlandiatalo.fi/jarjesta-tapahtuma/" target="_blank" rel="noopener">Järjestä tapahtuma</a>
       <a href="https://www.finlandiatalo.fi/kokoustilat/" target="_blank" rel="noopener">Kokoustilat</a>
       <a href="https://www.finlandiatalo.fi/tapahtumat/" target="_blank" rel="noopener">Tulevat tapahtumat</a>
       <a href="https://www.finlandiatalo.fi/ravintolat/" target="_blank" rel="noopener">Ravintolapalvelut</a>
+      <a href="https://www.finlandiatalo.fi/unesco/" target="_blank" rel="noopener">Unesco-maailmanperintö</a>
       Kuvat: finlandiatalo.fi. Lead score -luvut ovat esimerkkiarvoja demoamista varten.`,
   },
   en: {
@@ -59,6 +65,11 @@ const STR = {
     ready: "Ready",
     autostart: "The demo starts in a moment…",
     scoreHint: "The lead score appears here once the conversation reaches the Sales stage.",
+    formTitle: "Receive the interactive venue brochure",
+    formEmail: "Email",
+    formPhone: "Phone number",
+    formSend: "Send me the brochure",
+    formSent: "Brochure sent",
     placeholder: "Try typing a message…",
     canned: "Thanks for your message! This page is a <b>scripted demo</b>. Press <b>▶ Play demo</b> to see a ready customer journey with the selected profile.",
     belowH2: "How Cloop stands out from customer service chat tools",
@@ -66,13 +77,14 @@ const STR = {
       ["Trained style, scoped content", "Cloop's conversation style is trained for the client's brand and holds in every situation. The agent always answers in its trained manner, from the site's own knowledge base, with no hallucinations and no off-topic drifting."],
       ["Honesty is reputation management", "When an answer can't be found, the agent says so instead of inventing one. It never searches beyond the scoped content, and a human takes over whenever needed. A premium brand stays safe."],
       ["Intent recognition", "From the first message the assistant recognises an event organiser, a meeting booker or a public visitor, and picks the answer style and path accordingly."],
-      ["Profile-specific conversion", "The organiser is guided to a request for proposal with a high lead score, the meeting booker to instant booking or RFP depending on size, and visitors are guided to external services without burdening the sales team."],
+      ["Profile-specific conversion", "The organiser is guided to a request for proposal with a high lead score, the conference organiser gets a virtual tour, an interactive venue brochure and a call from sales, and visitors are guided to external services without burdening the sales team."],
     ],
     srcs: `Demo content is based on the site's public material:
       <a href="https://www.finlandiatalo.fi/jarjesta-tapahtuma/" target="_blank" rel="noopener">Organise an event</a>
       <a href="https://www.finlandiatalo.fi/kokoustilat/" target="_blank" rel="noopener">Meeting rooms</a>
       <a href="https://www.finlandiatalo.fi/tapahtumat/" target="_blank" rel="noopener">Upcoming events</a>
       <a href="https://www.finlandiatalo.fi/ravintolat/" target="_blank" rel="noopener">Restaurants</a>
+      <a href="https://www.finlandiatalo.fi/unesco/" target="_blank" rel="noopener">UNESCO World Heritage</a>
       Images: finlandiatalo.fi. Lead scores are illustrative demo values.`,
   },
   sv: {
@@ -96,6 +108,11 @@ const STR = {
     ready: "Klar",
     autostart: "Demon startar om en liten stund…",
     scoreHint: "Lead score visas här när samtalet når säljfasen.",
+    formTitle: "Ta emot den interaktiva lokalbroschyren",
+    formEmail: "E-post",
+    formPhone: "Telefonnummer",
+    formSend: "Skicka broschyren till mig",
+    formSent: "Broschyren skickad",
     placeholder: "Prova att skriva ett meddelande…",
     canned: "Tack för ditt meddelande! Det här är en <b>skriptad demo</b>. Tryck på <b>▶ Spela demo</b> för att se en färdig kundresa med vald profil.",
     belowH2: "Hur Cloop skiljer sig från chattar för kundservice",
@@ -103,13 +120,14 @@ const STR = {
       ["Inlärd stil, avgränsat innehåll", "Cloops samtalsstil tränas för kundens varumärke och håller i alla lägen. Agenten svarar alltid på det inlärda sättet, utifrån webbplatsens egen kunskapsbas, utan hallucinationer och utan sidospår."],
       ["Ärlighet är rykteshantering", "När svaret inte finns säger agenten det rakt ut istället för att hitta på. Den söker aldrig utanför det avgränsade innehållet, och en människa tar över när det behövs. Ett premiumvarumärke förblir tryggat."],
       ["Avsiktsklassificering", "Redan från första meddelandet känner assistenten igen om det är en evenemangsarrangör, en mötesbokare eller en besökare, och väljer svarsstil och väg därefter."],
-      ["Profilspecifik konvertering", "Arrangören leds till en offertförfrågan med hög lead score, mötesbokaren till direktbokning eller offert beroende på storlek, och besökaren till externa tjänster utan onödiga leads."],
+      ["Profilspecifik konvertering", "Arrangören leds till en offertförfrågan med hög lead score, kongressarrangören får en virtuell rundtur, en interaktiv lokalbroschyr och ett samtal från säljteamet, och besökaren leds till externa tjänster utan onödiga leads."],
     ],
     srcs: `Demots innehåll bygger på webbplatsens offentliga material:
       <a href="https://www.finlandiatalo.fi/jarjesta-tapahtuma/" target="_blank" rel="noopener">Arrangera evenemang</a>
       <a href="https://www.finlandiatalo.fi/kokoustilat/" target="_blank" rel="noopener">Möteslokaler</a>
       <a href="https://www.finlandiatalo.fi/tapahtumat/" target="_blank" rel="noopener">Kommande evenemang</a>
       <a href="https://www.finlandiatalo.fi/ravintolat/" target="_blank" rel="noopener">Restauranger</a>
+      <a href="https://www.finlandiatalo.fi/unesco/" target="_blank" rel="noopener">Unescos världsarv</a>
       Bilder: finlandiatalo.fi. Lead score-värdena är exempelvärden för demon.`,
   },
 };
@@ -117,7 +135,7 @@ const STR = {
 const PROFILES = {
   org: {
     n: 1, img: "jarjesta", score: 92,
-    name: { fi: "Tapahtumajärjestäjä", en: "Event organiser", sv: "Evenemangsarrangör" },
+    name: { fi: "Yritystapahtuman tai konsertin järjestäjä", en: "Corporate event or concert organiser", sv: "Arrangör av företagsevent eller konsert" },
     tag: { fi: "B2B, suuri tapahtuma", en: "B2B, large event", sv: "B2B, stort evenemang" },
     intent: { fi: "tapahtumajärjestäjä, B2B, kuuma liidi", en: "event organiser, B2B, hot lead", sv: "evenemangsarrangör, B2B, het lead" },
     convTarget: { fi: "Tarjouspyyntö", en: "Request for proposal", sv: "Offertförfrågan" },
@@ -177,76 +195,67 @@ const PROFILES = {
     },
   },
   conf: {
-    n: 2, img: "manty", score: 58,
-    name: { fi: "Konferenssiasiakas", en: "Conference client", sv: "Konferenskund" },
-    tag: { fi: "B2B, kokous ja seminaari", en: "B2B, meetings and seminars", sv: "B2B, möten och seminarier" },
-    intent: { fi: "kokousasiakas, B2B, polku riippuu koosta", en: "meeting booker, B2B, path depends on size", sv: "mötesbokare, B2B, vägen beror på storlek" },
-    convTarget: { fi: "Suoravaraus (Kokouspaketti)", en: "Instant booking (Meeting Package)", sv: "Direktbokning (Mötespaket)" },
+    n: 2, img: "manty", score: 95,
+    name: { fi: "Kansainvälisen konferenssin järjestäjä", en: "International conference organiser", sv: "Internationell kongressarrangör" },
+    tag: { fi: "B2B, kongressi ja esite", en: "B2B, congress and brochure", sv: "B2B, kongress och broschyr" },
+    intent: { fi: "konferenssin järjestäjä, B2B, kuuma liidi", en: "conference organiser, B2B, hot lead", sv: "kongressarrangör, B2B, het lead" },
+    convTarget: { fi: "Interaktiivinen esite + myynnin yhteydenotto", en: "Interactive brochure + call from sales", sv: "Interaktiv broschyr + säljsamtal" },
+    demoContact: { email: "anna.jensen@nordicconf.com", phone: "+358 40 123 4567" },
+    formFields: [4, 5],
     scoreNote: {
-      fi: "Keskitason pistemäärä: asiakas ohjattiin itsepalveluvaraukseen. Jos koko olisi 300 henkeä, ohjaus menisi tarjouspyyntöön ja pistemäärä yli 90.",
-      en: "Mid-range score: guided to self-service booking. With 300 guests this would be an RFP and a 90+ score.",
-      sv: "Medelhög poäng: kunden leddes till självbetjäningsbokning. Med 300 gäster hade det blivit en offertförfrågan och över 90 i poäng.",
+      fi: "Erittäin korkea pistemäärä: kansainvälinen kongressi, 800 delegaattia, yhteystiedot tallennettu. Kauppa tehdään Finlandia-talon edustajan kanssa.",
+      en: "Very high score: international congress, 800 delegates, contact details captured. The deal is closed with a Finlandia Hall representative.",
+      sv: "Mycket hög score: internationell kongress, 800 delegater, kontaktuppgifterna sparade. Affären sluts med Finlandia-husets representant.",
     },
     fields: [
-      [{ fi: "Tilaisuus", en: "Occasion", sv: "Tillfälle" }, { fi: "strategiapäivä", en: "strategy day", sv: "strategidag" }],
-      [{ fi: "Henkilömäärä", en: "Guests", sv: "Antal gäster" }, { fi: "25", en: "25", sv: "25" }],
-      [{ fi: "Tilatoive", en: "Space wish", sv: "Lokalönskemål" }, { fi: "Mänty (max 30 hlöä)", en: "Mänty (max 30 guests)", sv: "Mänty (max 30 gäster)" }],
-      [{ fi: "Aikataulu", en: "Timeline", sv: "Tidplan" }, { fi: "tammikuu", en: "January", sv: "januari" }],
-      [{ fi: "Yhteystieto", en: "Contact", sv: "Kontakt" }, { fi: "kokous@organisaatio.fi", en: "kokous@organisaatio.fi", sv: "kokous@organisaatio.fi" }],
+      [{ fi: "Tilaisuus", en: "Occasion", sv: "Tillfälle" }, { fi: "kansainvälinen konferenssi", en: "international conference", sv: "internationell kongress" }],
+      [{ fi: "Henkilömäärä", en: "Delegates", sv: "Antal delegater" }, { fi: "~800", en: "~800", sv: "~800" }],
+      [{ fi: "Tilatoive", en: "Space wish", sv: "Lokalönskemål" }, { fi: "Finlandia-sali, 1 700 paikkaa", en: "Finlandia Hall, 1,700 seats", sv: "Finlandia-salen, 1 700 platser" }],
+      [{ fi: "Aikataulu", en: "Timeline", sv: "Tidplan" }, { fi: "2028", en: "2028", sv: "2028" }],
+      [{ fi: "Sähköposti", en: "Email", sv: "E-post" }, { fi: "anna.jensen@nordicconf.com", en: "anna.jensen@nordicconf.com", sv: "anna.jensen@nordicconf.com" }],
+      [{ fi: "Puhelin", en: "Phone", sv: "Telefon" }, { fi: "+358 40 123 4567", en: "+358 40 123 4567", sv: "+358 40 123 4567" }],
     ],
-    /* Konferenssiasiakkaan keskustelu englanniksi myös FI-tilassa (kontaktin toive) */
+    /* Konferenssiasiakkaan keskustelu englanniksi myös FI-tilassa (kansainvälinen kontakti) */
     script: {
       fi: [
-        { who: "note", text: "Asiakas kirjoittaa englanniksi, agentti vaihtaa kieltä saumattomasti." },
-        { who: "user", text: "I'm looking for a meeting room for a 25-person strategy day in January." },
+        { who: "note", text: "Kansainvälinen asiakas kirjoittaa englanniksi, agentti vaihtaa kieltä saumattomasti." },
+        { who: "user", text: "We're bringing our international conference to Helsinki in 2028, around 800 delegates." },
         { who: "sys", intent: true, phase: "WELCOME" },
-        { who: "bot", phase: "WELCOME", src: "finlandiatalo.fi/kokoustilat", text: "Several of our 41 spaces would suit. Rooms for up to 60 guests can be booked directly online as a <b>Meeting Package</b> with space, services and catering included. Shall I show the best matches?", fields: [0, 1, 3] },
-        { who: "user", text: "Show me the top two." },
-        { who: "bot", phase: "EXPERT", text: "<b>Mänty</b>, max 30 guests, 82.7 m², relaxed and stylish. <b>Book now.</b><br><b>Vaahtera</b>, max 33 guests, 60 m², can be combined with adjacent rooms. <b>Book now.</b>" },
-        { who: "user", text: "Mänty sounds good. What does the day actually include?" },
-        { who: "bot", src: "finlandiatalo.fi/jarjesta-tapahtuma", text: "The Meeting Package covers the space and catering under one roof, with domestic ingredients and seasonal flavours. And if attendees travel from afar: you can ask for a discount code for <b>Finlandia Homes</b> accommodation with your booking.", fields: [2] },
-        { who: "user", text: "Great. Could you also draft the strategy agenda for us?" },
-        { who: "bot", scope: true, text: "That falls outside my brief. I keep to Finlandia Hall's spaces, services and practicalities, so every answer stays accurate. For programme design, our sales team will gladly help as part of the proposal." },
-        { who: "bot", phase: "SALES", text: "Mänty can be booked directly online. I'll take you to the booking page where you'll see the exact price. Shall I email you the booking link?" },
-        { who: "user", text: "Send it to: kokous@organisaatio.fi" },
-        { who: "sys", fields: [4], score: true },
-        { who: "bot", text: "The link is on its way to <b>kokous@organisaatio.fi</b>. You'll finish the booking online in a couple of minutes. Welcome to your strategy day!" },
+        { who: "bot", phase: "WELCOME", src: "finlandiatalo.fi/unesco", text: "An excellent choice. Finlandia Hall is part of the Aalto Works series on the UNESCO World Heritage List, and the Finlandia Hall seats up to 1,700 congress guests in the heart of the city.", fields: [0, 1, 2, 3] },
+        { who: "user", text: "Can we explore the venue beforehand?" },
+        { who: "bot", phase: "EXPERT", src: "finlandiatalo.fi, 360° virtuaalikierros", text: "Certainly. Explore Finlandia Hall, Veranda and Piazza right away on our <a href=\"https://www.finlandiatalo.fi/en/planning-an-event/finlandia-hall-premises/\" target=\"_blank\" rel=\"noopener\">360° virtual tour</a>." },
+        { who: "bot", phase: "SALES", text: "Congresses of this scale are tailored personally with our congress team. Leave your email and phone number below: you'll receive our interactive venue brochure at once, and our sales representative will call you within one business day." },
+        { who: "form" },
+        { who: "sys", score: true },
+        { who: "bot", text: "Thank you! The interactive brochure is on its way to <b>anna.jensen@nordicconf.com</b>. Our congress team will call you shortly. Welcome to Helsinki!" },
       ],
       en: [
-        { who: "user", text: "I'm looking for a meeting room for a 25-person strategy day in January." },
+        { who: "user", text: "We're bringing our international conference to Helsinki in 2028, around 800 delegates." },
         { who: "sys", intent: true, phase: "WELCOME" },
-        { who: "bot", phase: "WELCOME", src: "finlandiatalo.fi/kokoustilat", text: "Several of our 41 spaces would suit. Rooms for up to 60 guests can be booked directly online as a <b>Meeting Package</b> with space, services and catering included. Shall I show the best matches?", fields: [0, 1, 3] },
-        { who: "user", text: "Show me the top two." },
-        { who: "bot", phase: "EXPERT", text: "<b>Mänty</b>, max 30 guests, 82.7 m², relaxed and stylish. <b>Book now.</b><br><b>Vaahtera</b>, max 33 guests, 60 m², can be combined with adjacent rooms. <b>Book now.</b>" },
-        { who: "user", text: "Mänty sounds good. What does the day actually include?" },
-        { who: "bot", src: "finlandiatalo.fi/jarjesta-tapahtuma", text: "The Meeting Package covers the space and catering under one roof, with domestic ingredients and seasonal flavours. And if attendees travel from afar: you can ask for a discount code for <b>Finlandia Homes</b> accommodation with your booking.", fields: [2] },
-        { who: "user", text: "Great. Could you also draft the strategy agenda for us?" },
-        { who: "bot", scope: true, text: "That falls outside my brief. I keep to Finlandia Hall's spaces, services and practicalities, so every answer stays accurate. For programme design, our sales team will gladly help as part of the proposal." },
-        { who: "bot", phase: "SALES", text: "Mänty can be booked directly online. I'll take you to the booking page where you'll see the exact price. Shall I email you the booking link?" },
-        { who: "user", text: "Send it to: kokous@organisaatio.fi" },
-        { who: "sys", fields: [4], score: true },
-        { who: "bot", text: "The link is on its way to <b>kokous@organisaatio.fi</b>. You'll finish the booking online in a couple of minutes. Welcome to your strategy day!" },
+        { who: "bot", phase: "WELCOME", src: "finlandiatalo.fi/unesco", text: "An excellent choice. Finlandia Hall is part of the Aalto Works series on the UNESCO World Heritage List, and the Finlandia Hall seats up to 1,700 congress guests in the heart of the city.", fields: [0, 1, 2, 3] },
+        { who: "user", text: "Can we explore the venue beforehand?" },
+        { who: "bot", phase: "EXPERT", src: "finlandiatalo.fi, 360° virtual tour", text: "Certainly. Explore Finlandia Hall, Veranda and Piazza right away on our <a href=\"https://www.finlandiatalo.fi/en/planning-an-event/finlandia-hall-premises/\" target=\"_blank\" rel=\"noopener\">360° virtual tour</a>." },
+        { who: "bot", phase: "SALES", text: "Congresses of this scale are tailored personally with our congress team. Leave your email and phone number below: you'll receive our interactive venue brochure at once, and our sales representative will call you within one business day." },
+        { who: "form" },
+        { who: "sys", score: true },
+        { who: "bot", text: "Thank you! The interactive brochure is on its way to <b>anna.jensen@nordicconf.com</b>. Our congress team will call you shortly. Welcome to Helsinki!" },
       ],
       sv: [
-        { who: "user", text: "Jag letar efter en möteslokal för en strategidag med 25 personer i januari." },
+        { who: "user", text: "Vi tar vår internationella kongress till Helsingfors 2028, cirka 800 delegater." },
         { who: "sys", intent: true, phase: "WELCOME" },
-        { who: "bot", phase: "WELCOME", src: "finlandiatalo.fi/kokoustilat", text: "Flera av våra 41 lokaler skulle passa. Lokaler för upp till 60 gäster kan bokas direkt online som ett <b>Mötespaket</b>, lokal, service och catering ingår. Ska jag visa de bästa träffarna?", fields: [0, 1, 3] },
-        { who: "user", text: "Visa de två bästa." },
-        { who: "bot", phase: "EXPERT", text: "<b>Mänty</b>, max 30 gäster, 82,7 m², avslappnat stilfull. <b>Boka direkt.</b><br><b>Vaahtera</b>, max 33 gäster, 60 m², kan kombineras med intilliggande rum. <b>Boka direkt.</b>" },
-        { who: "user", text: "Mänty låter bra. Vad ingår i dagen egentligen?" },
-        { who: "bot", src: "finlandiatalo.fi/jarjesta-tapahtuma", text: "Mötespaketet täcker lokal och catering under samma tak, inhemska råvaror, säsongens smaker. Och om deltagare reser långväga: du kan be om en rabattkod till boendet <b>Finlandia Homes</b> i samband med bokningen.", fields: [2] },
-        { who: "user", text: "Toppen. Kan du också utarbeta strategidagens agenda åt oss?" },
-        { who: "bot", scope: true, text: "Det ligger utanför mitt uppdrag. Jag håller mig till Finlandia-husets lokaler, tjänster och praktiska frågor, så att varje svar förblir korrekt. Vid programplanering hjälper säljteamet gärna till inom offerten." },
-        { who: "bot", phase: "SALES", text: "Mänty kan bokas direkt online, jag tar dig till bokningssidan där du ser det exakta priset. Ska jag mejla bokningslänken till dig?" },
-        { who: "user", text: "Skicka den till: kokous@organisaatio.fi" },
-        { who: "sys", fields: [4], score: true },
-        { who: "bot", text: "Länken är på väg till <b>kokous@organisaatio.fi</b>. Du slutför bokningen online på ett par minuter. Välkommen till er strategidag!" },
+        { who: "bot", phase: "WELCOME", src: "finlandiatalo.fi/unesco", text: "Ett utmärkt val. Finlandia-huset ingår i Aalto Works-serien på Unescos världsarvslista, och Finlandia-salen rymmer upp till 1 700 kongressgäster i centrala Helsingfors.", fields: [0, 1, 2, 3] },
+        { who: "user", text: "Kan vi se lokalerna i förväg?" },
+        { who: "bot", phase: "EXPERT", src: "finlandiatalo.fi, 360° virtuell rundtur", text: "Absolut. Utforska Finlandia-salen, Veranda och Piazza direkt på vår <a href=\"https://www.finlandiatalo.fi/en/planning-an-event/finlandia-hall-premises/\" target=\"_blank\" rel=\"noopener\">360° virtuella rundtur</a>." },
+        { who: "bot", phase: "SALES", text: "Kongresser i den här skalan skräddarsys personligen med vårt kongressteam. Lämna din e-postadress och ditt telefonnummer nedan: du får vår interaktiva lokalbroschyr direkt, och vår säljrepresentant ringer dig inom en arbetsdag." },
+        { who: "form" },
+        { who: "sys", score: true },
+        { who: "bot", text: "Tack! Den interaktiva broschyren är på väg till <b>anna.jensen@nordicconf.com</b>. Vårt kongressteam ringer dig inom kort. Välkommen till Helsingfors!" },
       ],
     },
   },
   b2c: {
     n: 3, img: "bistro", score: null,
-    name: { fi: "Tapahtuma- ja ravintolavieras", en: "Event & restaurant visitor", sv: "Evenemangs- & restaurangbesökare" },
+    name: { fi: "Tapahtuman tai ravintolan yksityisasiakas", en: "Event or restaurant guest", sv: "Privatgäst på evenemang eller restaurang" },
     tag: { fi: "B2C, konsertit ja ravintolat", en: "B2C, concerts and restaurants", sv: "B2C, konserter och restauranger" },
     intent: { fi: "yleisö, B2C, ei liidiä, ohjaus ja lisämyynti", en: "public visitor, B2C, no lead, guidance and upsell", sv: "besökare, B2C, ingen lead, vägledning och merförsäljning" },
     convTarget: { fi: "Ohjaus ulkoisiin palveluihin", en: "Guidance to external services", sv: "Vägledning till externa tjänster" },
@@ -468,6 +477,61 @@ function flashScope() {
   bar.classList.add("flash");
 }
 
+/* ---------- lead form (conference profile) ---------- */
+function addLeadForm() {
+  const t = T();
+  $("#msgEmpty")?.remove();
+  const f = document.createElement("form");
+  f.className = "msg leadform";
+  f.innerHTML = `
+    <div class="lf-title">${t.formTitle}</div>
+    <label>${t.formEmail}<input type="email" name="email" autocomplete="email"></label>
+    <label>${t.formPhone}<input type="tel" name="phone" autocomplete="tel"></label>
+    <button type="submit">${t.formSend}</button>`;
+  f.addEventListener("submit", (e) => { e.preventDefault(); submitLeadForm(f); });
+  msgsEl.appendChild(f);
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+  return f;
+}
+
+function submitLeadForm(f) {
+  if (f.classList.contains("sent")) return;
+  const p = PROFILES[current];
+  fillFields(p.formFields);
+  const email = f.email.value.trim(), phone = f.phone.value.trim();
+  if (email || phone) {
+    const dds = fieldsEl.querySelectorAll("dd");
+    if (email && dds[p.formFields[0]]) dds[p.formFields[0]].textContent = email;
+    if (phone && dds[p.formFields[1]]) dds[p.formFields[1]].textContent = phone;
+  }
+  f.classList.add("sent");
+  f.querySelector("button").textContent = "✓ " + T().formSent;
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+}
+
+async function typeInto(input, value, run) {
+  for (const ch of value) {
+    if (!playing || run !== runId) return;
+    input.value += ch;
+    await wait(42);
+  }
+}
+
+async function runLeadForm(run) {
+  const p = PROFILES[current];
+  const f = addLeadForm();
+  await wait(1500);
+  if (!playing || run !== runId || f.classList.contains("sent")) return;
+  await typeInto(f.email, p.demoContact.email, run);
+  await wait(400);
+  if (!playing || run !== runId || f.classList.contains("sent")) return;
+  await typeInto(f.phone, p.demoContact.phone, run);
+  await wait(650);
+  if (!playing || run !== runId || f.classList.contains("sent")) return;
+  submitLeadForm(f);
+  await wait(1100);
+}
+
 /* ---------- playback ---------- */
 async function play(run) {
   const steps = script();
@@ -483,6 +547,10 @@ async function play(run) {
     } else if (step.who === "note") {
       addNote(step.text);
       await wait(1400);
+      if (!playing || run !== runId) return;
+    } else if (step.who === "form") {
+      await runLeadForm(run);
+      if (!playing || run !== runId) return;
     } else if (step.who === "bot") {
       if (step.phase) setPhase(step.phase);
       typingEl.classList.add("show");
@@ -498,6 +566,7 @@ async function play(run) {
     } else {
       addMsg("user", step.text);
       await wait(readTime(step.text));
+      if (!playing || run !== runId) return;
     }
     stepIdx++;
     updateProgress();
@@ -578,4 +647,4 @@ $("#cform").addEventListener("submit", (e) => {
 applyLang();
 selectProfile("org", false);
 msgsEl.innerHTML = `<div class="msgEmpty" id="msgEmpty">${T().autostart}</div>`;
-setTimeout(() => { if (stepIdx === 0) startPlayback(); }, reduced ? 100 : 900);
+setTimeout(() => { if (stepIdx === 0 && !playing) startPlayback(); }, reduced ? 100 : 900);
