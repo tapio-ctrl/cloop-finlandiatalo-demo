@@ -202,6 +202,8 @@ const PROFILES = {
     convTarget: { fi: "Interaktiivinen esite + myynnin yhteydenotto", en: "Interactive brochure + call from sales", sv: "Interaktiv broschyr + säljsamtal" },
     demoContact: { email: "anna.jensen@nordicconf.com", phone: "+358 40 123 4567" },
     formFields: [4, 5],
+    /* Lomake keskustelun kielellä: FI-tilassa konferenssikeskustelu käydään englanniksi */
+    formLang: { fi: "en", en: "en", sv: "sv" },
     scoreNote: {
       fi: "Erittäin korkea pistemäärä: kansainvälinen kongressi, 800 delegaattia, yhteystiedot tallennettu. Kauppa tehdään Finlandia-talon edustajan kanssa.",
       en: "Very high score: international congress, 800 delegates, contact details captured. The deal is closed with a Finlandia Hall representative.",
@@ -479,10 +481,13 @@ function flashScope() {
 
 /* ---------- lead form (conference profile) ---------- */
 function addLeadForm() {
-  const t = T();
+  const p = PROFILES[current];
+  const flang = p.formLang?.[lang] ?? lang;
+  const t = STR[flang];
   $("#msgEmpty")?.remove();
   const f = document.createElement("form");
   f.className = "msg leadform";
+  f.dataset.formlang = flang;
   f.innerHTML = `
     <div class="lf-title">${t.formTitle}</div>
     <label>${t.formEmail}<input type="email" name="email" autocomplete="email"></label>
@@ -505,7 +510,7 @@ function submitLeadForm(f) {
     if (phone && dds[p.formFields[1]]) dds[p.formFields[1]].textContent = phone;
   }
   f.classList.add("sent");
-  f.querySelector("button").textContent = "✓ " + T().formSent;
+  f.querySelector("button").textContent = "✓ " + STR[f.dataset.formlang ?? lang].formSent;
   msgsEl.scrollTop = msgsEl.scrollHeight;
 }
 
