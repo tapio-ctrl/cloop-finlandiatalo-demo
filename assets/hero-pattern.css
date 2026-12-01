@@ -1,0 +1,4 @@
+/* GitHub Pages -versiossa binääritiedostoja ei ole: pattern ladataan purkamo.comista
+   (CSS-taustakuva ei vaadi CORSia). Jos pattern.png lisätään myöhemmin repoonsa,
+   alkuperäinen suhteellinen viittaus toimii myös. */
+.hero::after{background-image:url(https://purkamo.com/cloop/cloop-finlandiatalo-demo/assets/pattern.png)}
