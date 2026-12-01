@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finlandia-talo × Cloop: AI-myyntiassistentin demo</title>
+<meta name="description" content="Interaktiivinen demo: miten Cloop AI-myyntiassistentti palvelee kolmea eri asiakasprofiilia finlandiatalo.fi-sivustolla.">
+<link rel="icon" type="image/svg+xml" href="./assets/cloop-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- OKLCH tokens: primitive -> semantic -> component ---------- */
+:root{
+  /* primitives (Finlandia-talo brand) */
+  --p-navy: oklch(0.32 0.088 262);      /* #00285B */
+  --p-navy-deep: oklch(0.25 0.07 262);
+  --p-turq: oklch(0.66 0.105 196);      /* #00a6a7 */
+  --p-yellow: oklch(0.84 0.155 88);     /* #ffc227 */
+  --p-ink: oklch(0.26 0.008 90);        /* #1b1b1a */
+  --p-paper: oklch(0.972 0.003 90);     /* #f7f7f7 */
+  --p-mist: oklch(0.94 0.012 230);      /* cool light panel */
+  --p-white: oklch(0.995 0.002 90);
+  /* semantic */
+  --bg: var(--p-paper);
+  --surface: var(--p-white);
+  --brand: var(--p-navy);
+  --brand-deep: var(--p-navy-deep);
+  --live: var(--p-turq);
+  --accent: var(--p-yellow);
+  --text: var(--p-ink);
+  --text-2: oklch(0.45 0.01 250);
+  --line: oklch(0.89 0.006 250);
+  /* component */
+  --radius: 14px;
+  --font-display:"Archivo","Open Sans",sans-serif;
+  --font-body:"Open Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.65 var(--font-body);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100dvh}
+img{max-width:100%;display:block}
+a{color:var(--live)}
+button{cursor:pointer;font:inherit}
+:focus-visible{outline:2.5px solid var(--live);outline-offset:2px;border-radius:4px}
+
+/* ---------- top bar ---------- */
+.topbar{background:var(--brand);color:var(--p-white);display:flex;align-items:center;gap:18px;padding:14px clamp(16px,3vw,40px);position:sticky;top:0;z-index:20}
+.wordmark{font-family:var(--font-display);font-weight:800;font-size:19px;letter-spacing:.02em}
+.wordmark small{display:block;font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.65}
+.topbar .vs{opacity:.45;font-size:13px}
+.livebadge{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:7px 16px}
+.livedot{width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 oklch(0.66 0.105 196 / .55);animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px oklch(0.66 0.105 196 / 0)}}
+@media (max-width:700px){
+  .topbar{flex-wrap:wrap;row-gap:6px;padding:12px 16px}
+  .livebadge{margin-left:0;font-size:11px;padding:5px 12px}
+}
+
+/* language toggle */
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.35);border-radius:99px;overflow:hidden;margin-left:auto}
+.lang button{border:none;background:transparent;color:rgba(255,255,255,.75);font-weight:700;font-size:12.5px;letter-spacing:.08em;padding:7px 15px;transition:background .15s ease}
+.lang button:hover{color:#fff}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--brand)}
+@media (min-width:701px){.livebadge{margin-left:14px}}
+
+/* scope bar */
+.scopebar{display:flex;align-items:center;gap:9px;padding:9px 22px;background:oklch(0.93 0.03 200);color:oklch(0.35 0.07 230);font-size:12.5px;font-weight:600;border-bottom:1px solid var(--line)}
+.scopebar svg{flex:none;color:var(--live)}
+.scopebar.flash{animation:scopeFlash 2.2s ease}
+@keyframes scopeFlash{
+  0%,100%{background:oklch(0.93 0.03 200)}
+  25%,65%{background:oklch(0.85 0.09 190);color:oklch(0.28 0.08 230)}
+}
+
+/* Cloop logo chip */
+.brandchip{background:#fffdf9;border-radius:10px;padding:5px 12px;display:inline-flex;align-items:center;flex:none}
+.brandchip img{height:24px;width:auto;display:block}
+.brandchip.lg{padding:7px 14px;border-radius:12px}
+.brandchip.lg img{height:30px}
+
+/* ---------- compact intro ---------- */
+.intro{background:var(--brand-deep);color:var(--p-white);padding:clamp(20px,2.4vw,30px) clamp(16px,3vw,40px)}
+.intro .inner{max-width:1400px;margin:0 auto}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+.intro h1{font-family:var(--font-display);font-weight:800;font-size:clamp(24px,2.8vw,34px);line-height:1.12;margin:8px 0 8px;max-width:30ch}
+.intro p{max-width:72ch;font-size:clamp(14px,1.2vw,16px);opacity:.88}
+
+/* ---------- profile picker ---------- */
+.pick{max-width:1400px;margin:0 auto;padding:clamp(20px,2.6vw,32px) clamp(16px,3vw,40px) 0}
+.pick-h{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--text-2);margin-bottom:12px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.roles{grid-template-columns:1fr}}
+
+.role{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.role:hover{border-color:oklch(0.75 0.05 220)}
+.role[aria-pressed="true"]{background:var(--p-mist);border-color:var(--live);box-shadow:0 0 0 1.5px var(--live)}
+.role img{width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none}
+.role .n{font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1.25}
+.role .t{font-size:12.5px;color:var(--text-2);margin-top:2px}
+
+/* ---------- stage ---------- */
+.stage{max-width:1400px;margin:0 auto;padding:clamp(16px,2.2vw,28px) clamp(16px,3vw,40px) 8px;display:grid;grid-template-columns:1fr 370px;gap:clamp(16px,2.4vw,32px);align-items:start}
+@media (max-width:960px){.stage{grid-template-columns:1fr}}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.panel-h{padding:14px 20px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--text-2)}
+
+/* state panel */
+.state{padding:20px}
+.funnel{display:flex;align-items:center;gap:0;margin:4px 0 18px}
+.fstep{flex:1;text-align:center;position:relative;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);padding-top:26px}
+.fstep::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:var(--surface);border:2.5px solid var(--line);transition:all .3s ease}
+.fstep::after{content:"";position:absolute;top:11.5px;left:calc(-50% + 8px);width:calc(100% - 16px);height:2.5px;background:var(--line);transition:background .3s ease}
+.fstep:first-child::after{display:none}
+.fstep.done{color:var(--live)}
+.fstep.done::before{background:var(--live);border-color:var(--live)}
+.fstep.done::after{background:var(--live)}
+.fstep.now{color:var(--brand)}
+.fstep.now::before{border-color:var(--brand);background:var(--brand);box-shadow:0 0 0 5px oklch(0.32 0.088 262 / .14);animation:stepPulse 1.5s ease-in-out infinite}
+@keyframes stepPulse{50%{box-shadow:0 0 0 9px oklch(0.32 0.088 262 / .05)}}
+
+.kv{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:5px 16px;font-size:14px;margin:14px 0}
+.kv dt{color:var(--text-2);font-weight:600;padding-top:1px}
+.kv dd{font-weight:600;min-height:1.4em}
+
+/* score */
+.scorewrap{display:flex;align-items:center;gap:18px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.gauge{position:relative;width:108px;height:64px;flex:none}
+.gauge svg{display:block}
+.gauge .val{position:absolute;left:0;right:0;bottom:-4px;text-align:center;font-family:var(--font-display);font-weight:800;font-size:26px;color:var(--brand)}
+.scorenote{font-size:13px;color:var(--text-2);line-height:1.5}
+.scorenote b{color:var(--text)}
+.conv{margin-top:14px;font-size:13px}
+.conv b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-2);margin-bottom:6px}
+.chip{display:inline-block;background:var(--p-mist);border-radius:8px;padding:5px 12px;font-weight:700;font-size:13px;margin:0 6px 6px 0;transition:all .3s ease}
+.chip.on{background:var(--live);color:var(--p-white)}
+
+/* right: chat */
+.chat{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-height:640px}
+.chead{background:var(--brand);color:var(--p-white);padding:14px 22px;display:flex;align-items:center;gap:14px}
+.chead .t1{font-family:var(--font-display);font-weight:700;font-size:16.5px}
+.chead .t2{font-size:12.5px;opacity:.72}
+.phasepill{margin-left:auto;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);border-radius:99px;padding:6px 15px;transition:all .3s}
+
+.controls{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--p-paper);flex-wrap:wrap}
+.cbtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--brand);background:var(--brand);color:var(--p-white);border-radius:99px;padding:8px 18px;font-weight:700;font-size:13.5px;transition:all .15s ease}
+.cbtn:hover{background:var(--brand-deep);transform:translateY(-1px)}
+.cbtn.ghost{background:transparent;color:var(--brand)}
+.cbtn.ghost:hover{background:var(--p-mist)}
+.cbtn:active{transform:translateY(0)}
+.cbtn[disabled]{opacity:.4;pointer-events:none}
+.speed{margin-left:auto;display:flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden}
+.speed button{border:none;background:transparent;padding:7px 14px;font-weight:700;font-size:13px;color:var(--text-2)}
+.speed button[aria-pressed="true"]{background:var(--brand);color:var(--p-white)}
+.ptrack{flex-basis:100%;height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:2px}
+.ptrack i{display:block;height:100%;width:0;background:var(--live);border-radius:4px;transition:width .4s ease}
+.pcount{font-size:12px;color:var(--text-2);font-weight:700;min-width:56px;text-align:right}
+
+.msgs{flex:1;padding:22px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;max-height:520px;scroll-behavior:smooth}
+.msg{max-width:82%;padding:13px 17px;border-radius:16px;font-size:15.5px;line-height:1.55;animation:msgIn .35s ease both}
+@keyframes msgIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.msg.bot{align-self:flex-start;background:var(--p-mist);border-bottom-left-radius:5px;color:var(--text)}
+.msg.user{align-self:flex-end;background:var(--brand);color:var(--p-white);border-bottom-right-radius:5px}
+.msg.note{align-self:center;background:transparent;border:1.5px dashed var(--line);color:var(--text-2);font-size:13px;font-weight:600;padding:8px 18px;border-radius:99px;max-width:92%}
+.msg b{font-weight:700}
+.src{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:11.5px;font-weight:700;color:oklch(0.5 0.09 210);background:oklch(0.93 0.03 220);border-radius:99px;padding:3px 11px}
+.src svg{flex:none}
+.typing{align-self:flex-start;background:var(--p-mist);border-radius:16px;border-bottom-left-radius:5px;padding:14px 20px;display:none;gap:5px}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:oklch(0.6 0.02 250);animation:tp 1.4s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.18s}
+.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tp{40%{transform:translateY(-5px);opacity:.5}}
+.msgEmpty{align-self:center;color:var(--text-2);font-size:14px;text-align:center;padding:60px 20px;max-width:38ch}
+
+.cinput{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+.cinput input{flex:1;border:1.5px solid var(--line);border-radius:99px;padding:11px 20px;font:inherit;font-size:15px;background:var(--p-paper);color:var(--text)}
+.cinput input:focus{outline:none;border-color:var(--live);background:var(--surface)}
+.cinput button{border:none;background:var(--live);color:var(--p-white);font-weight:700;border-radius:99px;padding:11px 24px;transition:filter .15s ease}
+.cinput button:hover{filter:brightness(1.08)}
+
+/* ---------- explainer + sources ---------- */
+.below{max-width:1400px;margin:0 auto;padding:clamp(24px,3vw,44px) clamp(16px,3vw,40px) 60px}
+.below h2{font-family:var(--font-display);font-weight:800;font-size:clamp(22px,2.6vw,32px);color:var(--brand);margin-bottom:20px}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.point{border-top:2.5px solid var(--brand);padding-top:14px}
+.point b{font-family:var(--font-display);font-size:17px;display:block;margin-bottom:6px}
+.point p{font-size:14.5px;color:var(--text-2)}
+.srcs{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--text-2)}
+.srcs a{color:var(--brand);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--live);margin-right:16px}
+.srcs a:hover{color:var(--live)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wordmark">FINLANDIA-TALO<small>finlandiatalo.fi</small></div>
+  <span class="vs">×</span>
+  <span class="brandchip"><img src="./assets/cloop-logo.svg" alt="Cloop"></span>
+  <div class="lang" role="group" aria-label="Kieli / Språk / Language">
+    <button data-lang="fi" aria-pressed="true">FI</button>
+    <button data-lang="sv" aria-pressed="false">SV</button>
+    <button data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <div class="livebadge"><span class="livedot"></span>Live-demo</div>
+</header>
+
+<section class="intro">
+  <div class="inner">
+    <div class="kicker" id="kicker">Interaktiivinen demo</div>
+    <h1 id="heroTitle">Rajattu asiantuntemus. Opetettu tyyli. Varmat vastaukset.</h1>
+    <p id="heroText">Valitse asiakasprofiili, niin demo käynnistyy heti. Cloop vastaa vain sivuston tietopohjasta, aina opetetulla tavalla ja tyylillä, ja kertoo rehellisesti, kun vastausta ei löydy.</p>
+  </div>
+</section>
+
+<section class="pick">
+  <div class="pick-h" id="panel1h">Valitse asiakasprofiili</div>
+  <div class="roles" id="roles"></div>
+</section>
+
+<main class="stage">
+  <!-- vasen: keskustelu -->
+  <div class="chat">
+    <div class="chead">
+      <span class="brandchip lg"><img src="./assets/cloop-logo.svg" alt="Cloop"></span>
+      <div><div class="t1" id="chead1">AI-myyntiassistentti</div><div class="t2" id="chead2">finlandiatalo.fi</div></div>
+      <div class="phasepill" id="phase">Valmis</div>
+    </div>
+    <div class="scopebar">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 2.5 3.5v4c0 3.5 2.3 6 5.5 7 3.2-1 5.5-3.5 5.5-7v-4L8 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 8l1.8 1.8L10.8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="scopeText">Opetettu tyyli, vain sivuston tietopohja, kertoo, kun vastausta ei löydy</span>
+    </div>
+    <div class="controls">
+      <button class="cbtn" id="btnPlay">▶ Toista demo</button>
+      <button class="cbtn ghost" id="btnRestart">↺ Alusta</button>
+      <div class="speed" role="group" aria-label="Toistonopeus">
+        <button data-speed="1" aria-pressed="true">1×</button>
+        <button data-speed="2" aria-pressed="false">2×</button>
+      </div>
+      <span class="pcount" id="pcount"></span>
+      <div class="ptrack"><i id="pbar"></i></div>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite">
+      <div class="msgEmpty" id="msgEmpty">Demo käynnistyy hetken kuluttua…</div>
+    </div>
+    <div class="typing" id="typing"><i></i><i></i><i></i></div>
+    <form class="cinput" id="cform">
+      <input id="ctext" type="text" placeholder="Kokeile kirjoittaa viesti…" aria-label="Kirjoita viesti">
+      <button type="submit" id="csend">Lähetä</button>
+    </form>
+  </div>
+
+  <!-- oikea: tila -->
+  <div>
+    <div class="panel">
+      <div class="panel-h" id="panel2h">Asiakkaan tilanne reaaliajassa</div>
+      <div class="state">
+        <div class="funnel" id="funnel">
+          <div class="fstep" data-f="WELCOME">Welcome</div>
+          <div class="fstep" data-f="EXPERT">Expert</div>
+          <div class="fstep" data-f="SALES">Sales</div>
+        </div>
+        <dl class="kv">
+          <dt id="dtIntent">Aikomus</dt><dd><span id="intent"></span></dd>
+          <dt id="dtConv">Konversio</dt><dd id="convTarget"></dd>
+        </dl>
+        <div id="fields" class="kv"></div>
+        <div class="scorewrap" id="scorewrap">
+          <div class="gauge">
+            <svg width="108" height="64" viewBox="0 0 108 64" aria-hidden="true">
+              <path d="M8 60 A46 46 0 0 1 100 60" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round"/>
+              <path id="garc" d="M8 60 A46 46 0 0 1 100 60" fill="none" stroke="var(--live)" stroke-width="9" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5" style="transition:stroke-dashoffset 1.2s ease"/>
+            </svg>
+            <div class="val" id="gval">–</div>
+          </div>
+          <div class="scorenote" id="scorenote">Lead score ilmestyy tähän, kun keskustelu etenee Sales-vaiheeseen.</div>
+        </div>
+        <div class="conv" id="convbox" hidden>
+          <b id="convLabel">Ohjatut konversiot</b>
+          <span id="convchips"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<section class="below">
+  <h2 id="belowH2">Miten Cloop erottuu asiakaspalveluun tarkoitetuista chateista</h2>
+  <div class="points" id="points"></div>
+  <div class="srcs" id="srcs"></div>
+</section>
+
+<script src="./src/assets-data.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
